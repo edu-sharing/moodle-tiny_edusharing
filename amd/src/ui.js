@@ -70,11 +70,13 @@ const handleInsertSubmission = async(editor) => {
     const node = JSON.parse(nodeJson);
     const version = window.document.querySelector('input[name="eduVersion"]:checked').value;
     const caption = window.document.getElementById('captionInput').value;
-    const alignment = window.document.querySelector('input[name="eduAlignment"]:checked').value;
     // Height only objects are rendered at the full available width, so the width and height
     // attributes are only there to keep the editor preview in shape - just like for the
     // object types that offer no size choice at all.
     const isHeightOnly = window.document.getElementById('edusharingHeightOnly').value === "true";
+    const alignment = isHeightOnly
+        ? 'none'
+        : window.document.querySelector('input[name="eduAlignment"]:checked').value;
     let width;
     let height;
     let renderHeight = null;
@@ -351,6 +353,7 @@ const displayDialogue = async(editor) => {
             height = parseInt(eduImage.getAttribute('height') ?? 600) || 600;
             renderHeight = clampCustomHeight(storedRenderHeight);
             showHeightOnlyInput(renderHeight);
+            hideAlignmentInput();
             isSizeEditable = false;
         } else if (isExplicitSizeRepository(url.searchParams.get('repository'))
             || !hideSizeOptions(mediaType)) {
@@ -367,7 +370,7 @@ const displayDialogue = async(editor) => {
         if (alignment === "none" && isOldAttoElement) {
             alignment = currentEdusharing.style.textAlign === "" ? 'none' : currentEdusharing.style.textAlign;
         }
-        if (alignment !== 'none') {
+        if (alignment !== 'none' && !isHeightOnly) {
             window.document.getElementById('eduAlignment' + (alignment === 'right' ? '2' : '1')).checked = true;
         }
         addEditSubmitHandler();
@@ -405,6 +408,7 @@ const displayDialogue = async(editor) => {
                     if (node.mediatype !== 'ref' && usesCustomHeight(node)) {
                         window.document.getElementById('edusharingHeightOnly').value = "true";
                         showHeightOnlyInput(CUSTOM_HEIGHT_DEFAULT);
+                        hideAlignmentInput();
                         // Objects sized like an image keep the width and height choice their
                         // mediatype alone would take away. hideSizeOptions hides the inputs as
                         // a side effect, so it must not even be asked for them.
@@ -537,6 +541,16 @@ const hideHeightInput = mediaType => {
 };
 
 const checkIfHeightApplicable = mediaType => mediaType !== "file-video";
+
+/**
+ * Removes the alignment option.
+ *
+ * Objects rendered at the full available width cannot float. Which objects those are is decided by
+ * mod_edusharing/utils usesCustomHeight.
+ */
+const hideAlignmentInput = () => {
+    window.document.getElementById('eduAlignmentContainer').classList.add('d-none');
+};
 
 const hideCaptionInput = mediaType => {
     if (mediaType === "ref") {
