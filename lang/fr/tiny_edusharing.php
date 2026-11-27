@@ -21,6 +21,7 @@
  * @copyright   2024 metaVentis GmbH <http://metaventis.com>
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 $string['edu_tiny_alignment'] = 'Alignement';
 $string['edu_tiny_alignmentNone'] = 'pas d\'alignement';
 $string['edu_tiny_attoCaptionPrompt'] = 'L\'élément sélectionné pour être édité a été inséré avec l\'éditeur (Atto) utilisé précédemment.
@@ -53,8 +54,8 @@ $string['edu_tiny_thisCaption'] = 'Oui, c\'est la légende de cette image.';
 $string['edu_tiny_thisVersion'] = 'Cette version';
 $string['edu_tiny_width'] = 'Largeur';
 $string['edusharing:use'] = 'Utiliser le plugin edu-sharing TinyMCE';
-$string['pluginname'] = 'edu-sharing éditeur TinyMCE';
 $string['iframeRemovalInfo'] = 'Une ou plusieurs IFrames d\'intégration Edu-Sharing n\'ont pas pu être converties en intégrations Moodle.';
+$string['pluginname'] = 'edu-sharing éditeur TinyMCE';
 $string['removalTitle'] = 'Intégrations Edu-Sharing inadmissibles';
 $string['thisCaption'] = 'Oui, c\'est la légende de cette image.';
 $string['thisVersion'] = 'Cette version';
